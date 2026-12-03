@@ -1,16 +1,12 @@
+import itertools
 from hashlib import sha256
-import random
 
-def forca_bruta(alvo, simbolos, tamanho_max):
-    
-    senha_armazenada = ""
+def forca_bruta(alvo: str, simbolos: str, tamanho_senha: int) -> str | None:
+    for combinacao in itertools.product(simbolos, repeat=tamanho_senha):
+        senha = "".join(combinacao)
+        hash_senha = sha256(senha.encode()).hexdigest()
 
-    while senha_armazenada != alvo:
-        senha = "".join(random.choices(simbolos, k=tamanho_max))
-        hash_senha = sha256 (senha.encode())
-        senha_armazenada = hash_senha.hexdigest()
+        if hash_senha == alvo:
+            return senha
 
-    if senha_armazenada == alvo:
-        return senha
-
-    return none
+    return None
