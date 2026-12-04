@@ -9,4 +9,4 @@ def forca_bruta(alvo: str, simbolos: str, tamanho_senha: int) -> str | None:
         if hash_senha == alvo:
             return senha
 
-    return None
+    return "Senha não encontrada!"
