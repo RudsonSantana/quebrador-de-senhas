@@ -81,7 +81,7 @@ while True:
                 with open(files, "r", encoding="utf-8") as arquivo:                        
                     palavras = arquivo.readlines()
                     
-                senha = dicionario(hash, "", palavras)
+                senha = dicionario(alvo, "", palavras)
                 
                 print("\nA senha é:", senha)
                 break   
